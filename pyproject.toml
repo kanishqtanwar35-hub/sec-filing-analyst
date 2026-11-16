@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec-filing-analyst"
+version = "0.1.0"
+description = "Question answering over long SEC filings with page citations and verified numbers"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "rank-bm25>=0.2.2", "faiss-cpu>=1.8", "langchain-core>=0.3",
+                "langchain-text-splitters>=0.3", "wordllama>=0.3", "pypdf>=4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+app = ["gradio>=5"]
+st = ["sentence-transformers>=3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

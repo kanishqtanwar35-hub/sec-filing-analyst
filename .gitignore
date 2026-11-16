@@ -1,0 +1,17 @@
+# downloaded benchmark data and caches (fetch with: python evals/download_financebench.py)
+/data
+/data/
+*.pkl
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# local settings and secrets: never commit these
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets*.json
+.DS_Store
+.venv/
+.gradio/

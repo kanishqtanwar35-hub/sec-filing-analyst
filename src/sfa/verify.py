@@ -22,11 +22,15 @@ from dataclasses import dataclass
 import numpy as np
 
 _NUM = re.compile(
-    r"(?<![\w.,])(?P<open>\()?(?P<sign>-)?(?P<cur>[$€£]\s?)?(?P<int>\d{1,3}(?:,\d{3})+|\d+)(?P<frac>\.\d+)?(?P<close>\))?"
-    r"(?:\s?(?P<unit>%|percent(?:age points)?|bps|basis points|trillion|billion|million|thousand|bn|mn|[xX](?![a-zA-Z])))?"
+    r"(?<![\w.,])(?P<open>\()?(?P<sign>-)?(?P<cur>(?:[$€£₹]|Rs\.?|INR)\s?)?(?P<int>\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3}|\d+)(?P<frac>\.\d+)?(?P<close>\))?"
+    r"(?:\s?(?P<unit>%|percent(?:age points)?|bps|basis points|trillion|billion|million|thousand|bn|mn|[Cc]rores?|[Cc]r\.?|[Ll]akhs?|[Ll]acs?|[xX](?![a-zA-Z])))?"
     r"(?![\d,]*\d|\.\d|-?[A-Za-z])")
-SCALE = {"thousand": 1e3, "million": 1e6, "mn": 1e6, "billion": 1e9, "bn": 1e9, "trillion": 1e12}
+SCALE = {"thousand": 1e3, "million": 1e6, "mn": 1e6, "billion": 1e9, "bn": 1e9, "trillion": 1e12,
+         "crore": 1e7, "crores": 1e7, "cr": 1e7, "cr.": 1e7, "lakh": 1e5, "lakhs": 1e5, "lac": 1e5, "lacs": 1e5}
 SHIFTS = [10.0 ** e for e in (-9, -6, -3, 0, 3, 6, 9)]
+# A figure written in lakh or crore may come from a table in rupees, thousands, lakhs, millions or crores.
+# These shifts are tried only for such figures, so they do not loosen the check on any other figure.
+INDIAN_SHIFTS = {scale: [unit / scale for unit in (1.0, 1e3, 1e5, 1e6, 1e7)] for scale in (1e5, 1e7)}
 
 
 @dataclass(frozen=True)
@@ -75,7 +79,7 @@ def is_found(n: Num, context: np.ndarray) -> bool:
         return False  # too little precision to justify trying other units
     shown = f"{n.value:.{n.decimals}f}"
     loose = len(shown.rstrip("0").split(".")[1]) if "." in shown else 0
-    return any(_rounds_to(context * s, n.value, loose).any() for s in SHIFTS if s != 1.0)
+    return any(_rounds_to(context * s, n.value, loose).any() for s in INDIAN_SHIFTS.get(n.scale, SHIFTS) if s != 1.0)
 
 
 def is_derivable(n: Num, context: np.ndarray, max_operands: int = 400) -> bool:

@@ -54,3 +54,12 @@ def test_dense_and_hybrid_modes_run_on_the_faiss_index(filing):
 
 def test_empty_filing_returns_nothing():
     assert FilingIndex([]).search("anything") == []
+
+
+def test_the_indian_statement_of_profit_and_loss_is_recognised():
+    from sfa.index import statement_type, wanted_statements
+
+    page = "Consolidated Statement of Profit and Loss for the year ended 31 March 2026 " + "12,34,567 " * 50
+    assert statement_type(page) == "income"
+    assert wanted_statements("What were finance costs?") == {"income"}
+    assert wanted_statements("What are trade payables?") == {"balance_sheet"}

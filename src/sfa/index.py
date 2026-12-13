@@ -55,6 +55,11 @@ FINANCE_TERMS = {
     "income statement": "consolidated statements of operations statements of income statements of earnings",
     "p&l": "consolidated statements of operations statements of income statements of earnings",
     "cash flow statement": "consolidated statements of cash flows operating investing financing activities",
+    # Wording used in Indian (Ind AS / Schedule III) annual reports.
+    "statement of profit and loss": "revenue from operations total income total expenses profit before tax profit for the year",
+    "trade receivable": "accounts receivable debtors",
+    "trade payable": "accounts payable creditors micro enterprises small enterprises",
+    "finance cost": "interest expense borrowing costs",
     "statement of cash flows": "consolidated statements of cash flows operating investing financing activities",
 }
 
@@ -64,15 +69,15 @@ FINANCE_TERMS = {
 STATEMENT_TITLES = {
     "cash_flow": re.compile(r"statements? of (consolidated )?cash flows?|cash flows? statements?", re.I),
     "balance_sheet": re.compile(r"balance sheets?|statements? of (consolidated )?financial (position|condition)", re.I),
-    "income": re.compile(r"statements? of (consolidated )?(operations|income|earnings)\b(?! and comprehensive)|income statements?", re.I),
+    "income": re.compile(r"statements? of (consolidated )?(operations|income|earnings|profit (and|&) loss)\b(?! and comprehensive)|income statements?|profit (and|&) loss (statement|account)", re.I),
 }
 STATEMENT_CUES = {
     "cash_flow": ["cash flow statement", "statement of cash flows", "cash flows", "capital expenditure", "capex", "free cash flow",
                   "dividend", "depreciation and amortization", "d&a", "share repurchase", "ebitda"],
     "balance_sheet": ["balance sheet", "statement of financial position", "working capital", "quick ratio", "current ratio",
                       "total assets", "pp&e", "ppne", "fixed asset", "inventory", "inventories", "accounts receivable",
-                      "accounts payable", "days payable", "dpo", "dso", "return on assets", "roa", "asset turnover", "current liabilities"],
-    "income": ["income statement", "p&l", "statement of income", "statement of operations", "revenue", "net sales", "net income",
+                      "accounts payable", "trade receivable", "trade payable", "days payable", "dpo", "dso", "return on assets", "roa", "asset turnover", "current liabilities"],
+    "income": ["income statement", "p&l", "profit and loss", "finance cost", "statement of income", "statement of operations", "revenue", "net sales", "net income",
                "cogs", "cost of goods sold", "gross margin", "gross profit", "operating income", "operating margin", "sg&a",
                "ebitda", "earnings per share", "eps", "effective tax rate", "asset turnover", "return on assets", "roa",
                "days payable", "dpo", "inventory turnover", "interest coverage", "dividend payout"],

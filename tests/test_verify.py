@@ -52,5 +52,31 @@ def test_calc_lines_cannot_run_code():
     assert not v.grounded and "cannot be evaluated" in v.summary()
 
 
+INDIAN_CTX = "Revenue from operations 12,34,56,789.00\nTrade payables 45,67,890\nFinance costs 1,234.56"
+
+
+@pytest.mark.parametrize("answer", [
+    "Revenue from operations was ₹12,34,56,789.00 [p. 1].",
+    "Revenue from operations was Rs. 12,34,56,789 [p. 1].",
+    "Revenue from operations was ₹12.35 crore [p. 1].",
+    "Trade payables were Rs.45.68 lakh [p. 1].",
+    "Finance costs were INR 1,234.56 Crores [p. 1].",
+])
+def test_indian_figures_are_accepted_when_printed(answer):
+    v = verify(answer, INDIAN_CTX)
+    assert v.grounded and len(v.found) == 1
+
+
+@pytest.mark.parametrize("answer", [
+    "Revenue from operations was ₹12,43,56,789.00 [p. 1].",
+    "Revenue from operations was Rs. 99,34,56,789 [p. 1].",
+    "Revenue from operations was ₹12.53 crore [p. 1].",
+    "Trade payables were Rs.46.78 lakh [p. 1].",
+])
+def test_fabricated_indian_figures_are_flagged_not_skipped(answer):
+    v = verify(answer, INDIAN_CTX)
+    assert not v.grounded and v.unsupported
+
+
 def test_page_citations_are_not_mistaken_for_figures():
     assert verify("See the cash flow statement [p. 60] and [p. 61, 62].", CTX).summary() == "No figures to check."

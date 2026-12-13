@@ -178,7 +178,7 @@ src/sfa/
 app/           Gradio app
 docs/          guide for CA firms
 evals/         benchmark download, retrieval, verifier and generation evaluations, results
-tests/         43 tests on an invented filing; no network or benchmark data needed
+tests/         50 tests on an invented filing; no network or benchmark data needed
 scripts/       secret scanner and pre-commit hook
 ```
 

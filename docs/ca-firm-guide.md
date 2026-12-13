@@ -11,7 +11,7 @@ the answer, so you spend your time reading the right page instead of looking for
 | Pain point in the office | What the tool does about it | How far it goes |
 |---|---|---|
 | Hours go into paging through a 200-page report for one note or line item | Lists the pages most likely to hold the answer | You read the page; it may miss, so search the PDF if it does |
-| Ctrl+F fails because the report uses other words ("purchases of property, plant and equipment" for capex) | Knows common accounting synonyms | About 45 terms, mostly US GAAP |
+| Ctrl+F fails because the report uses other words ("purchases of property, plant and equipment" for capex) | Knows common accounting synonyms | About 40 terms, mostly US GAAP |
 | Every page that discusses revenue matches, not the statement itself | Ranks the balance sheet, income and cash flow statements first | For metrics that live on those statements |
 | An AI tool states a figure confidently and it is wrong | Looks for every figure on the pages retrieved and names any it cannot find | Checks the figure, not whether it belongs to that line item |
 | A ratio in a draft cannot be traced to its inputs | Accepts a calculated figure only if its inputs are printed and the arithmetic is right | Written answers only |

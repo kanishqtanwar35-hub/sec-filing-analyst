@@ -6,6 +6,29 @@ a long financial document, and what still needs a person.
 **In one line:** upload an annual report or filing, ask a question, and see the pages most likely to hold
 the answer, so you spend your time reading the right page instead of looking for it.
 
+## The problems it solves
+
+| Pain point in the office | What the tool does about it | How far it goes |
+|---|---|---|
+| Hours go into paging through a 200-page report for one note or line item | Lists the pages most likely to hold the answer | You read the page; it may miss, so search the PDF if it does |
+| Ctrl+F fails because the report uses other words ("purchases of property, plant and equipment" for capex) | Knows common accounting synonyms | About 45 terms, mostly US GAAP |
+| Every page that discusses revenue matches, not the statement itself | Ranks the balance sheet, income and cash flow statements first | For metrics that live on those statements |
+| An AI tool states a figure confidently and it is wrong | Looks for every figure on the pages retrieved and names any it cannot find | Checks the figure, not whether it belongs to that line item |
+| A ratio in a draft cannot be traced to its inputs | Accepts a calculated figure only if its inputs are printed and the arithmetic is right | Written answers only |
+| Unpublished accounts should not go into a public chatbot | Runs on the office computer | See [Client confidentiality](#client-confidentiality) |
+
+### What that looks like
+
+Asked "What was FY2018 capital expenditure?" of 3M's 160-page 10-K, the tool puts page 60, the cash flow
+statement, first. Then, for two possible answers:
+
+| Answer | Result |
+|---|---|
+| Capital expenditure was $1,577 million [p. 60]. | Verified: 1 figure(s) found in the cited pages. |
+| Capital expenditure was $1,757 million [p. 60]. | Not verified: $1,757 million is not in the cited pages |
+
+The second has two digits swapped, which is easy to miss when reading quickly.
+
 ## Where it fits
 
 | Work in the firm | Example question | What you get | What you still do |

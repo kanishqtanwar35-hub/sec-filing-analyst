@@ -17,16 +17,18 @@ Both parts run with no language model, so both are measured exactly, on a public
 
 ## For CA firms
 
-| Use it for | It gives you |
+| Pain point | What this does |
 |---|---|
-| Analytical review | The statement and note pages behind a line item |
-| Clients with a US listing or US parent | The right page of a 10-K or 20-F |
-| Peer comparison | The same disclosure located in each company's report |
-| Checking AI-written commentary | Each figure marked as printed, calculated or unsupported |
+| Paging through a 200-page report for one line item or note | Lists the pages most likely to hold it |
+| Ctrl+F fails because the report uses different words | Searches with accounting synonyms |
+| AI-written commentary contains wrong figures | Checks every figure against the page and names any it cannot find |
+| Ratios that cannot be traced | Requires printed inputs and correct arithmetic |
+| Unpublished accounts going into a public chatbot | Runs on your own computer |
 
+Use it for analytical review, peer comparison, and clients with a US listing or US parent.
 The default page finder runs on your own computer with no API key. Indian number formats and Ind AS statement names are
 supported and unit tested, but accuracy on Indian annual reports has not been measured.
-**[Read the CA firm guide](docs/ca-firm-guide.md)** for how to use it, its limits, and confidentiality.
+**[Read the CA firm guide](docs/ca-firm-guide.md)** for a worked example, how to use it, its limits, and confidentiality.
 
 ## How it works
 

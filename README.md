@@ -15,6 +15,19 @@ engineering problem with two measurable parts:
 
 Both parts run with no language model, so both are measured exactly, on a public benchmark.
 
+## For CA firms
+
+| Use it for | It gives you |
+|---|---|
+| Analytical review | The statement and note pages behind a line item |
+| Clients with a US listing or US parent | The right page of a 10-K or 20-F |
+| Peer comparison | The same disclosure located in each company's report |
+| Checking AI-written commentary | Each figure marked as printed, calculated or unsupported |
+
+The default page finder runs on your own computer with no API key. Indian number formats and Ind AS statement names are
+supported and unit tested, but accuracy on Indian annual reports has not been measured.
+**[Read the CA firm guide](docs/ca-firm-guide.md)** for how to use it, its limits, and confidentiality.
+
 ## How it works
 
 ```mermaid
@@ -116,7 +129,8 @@ Recall@5 of the default retriever by question type: domain-relevant 65.0% (n=20)
 - **One benchmark, 150 questions, 67 in the test half.** The intervals are wide. The dev and test
   halves are a random split of the same question set, so they share its style.
 - **The term list and statement cues were written by me from standard accounting definitions,**
-  then tuned on the dev half. They cover US-GAAP wording; IFRS filings would need additions.
+  then tuned on the dev half. They cover US-GAAP wording; a few Ind AS terms
+  were added later and are not benchmarked. Other IFRS filings would need additions.
 - **The verifier checks figures, not sentences.** A correct number attached to the wrong line item
   ("net income was 1,577" when 1,577 is capex) passes.
 - **The show-your-working check has unit tests but no benchmark number,** because exercising it end
@@ -160,8 +174,9 @@ src/sfa/
   answer.py    prompt, streaming answer, citation check
   llm.py       streaming client with spend caps (off by default)
 app/           Gradio app
+docs/          guide for CA firms
 evals/         benchmark download, retrieval, verifier and generation evaluations, results
-tests/         33 tests on an invented filing; no network or benchmark data needed
+tests/         43 tests on an invented filing; no network or benchmark data needed
 scripts/       secret scanner and pre-commit hook
 ```
 
